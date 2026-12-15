@@ -1,0 +1,33 @@
+{
+	admin off
+	auto_https off
+}
+
+# Internal API gateway: bound to 127.0.0.1 only. The Next.js server talks to Supabase through this.
+:54321 {
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999
+	}
+	handle_path /rest/v1/* {
+		reverse_proxy rest:3000
+	}
+	respond 404
+}
+
+# Public entry (Cloudflare Tunnel -> http://localhost:8080). Only the auth endpoints the login page needs are exposed;
+# the database REST API and all /admin endpoints are NOT reachable from the internet.
+:8080 {
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	@login path /auth/v1/token* /auth/v1/user* /auth/v1/logout* /auth/v1/recover* /auth/v1/verify* /auth/v1/settings*
+	handle @login {
+		uri strip_prefix /auth/v1
+		reverse_proxy auth:9999
+	}
+	handle {
+		reverse_proxy host.docker.internal:3100
+	}
+}

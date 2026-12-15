@@ -1,0 +1,17 @@
+name: Deploy to self-hosted runner
+# Runs on a self-hosted runner installed on your Mac (see docs/SELF_HOSTING.md, step 6). Nothing leaves your machine:
+# GitHub only tells the runner "main changed"; the runner pulls, builds and restarts the app locally.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy-selfhosted
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: [self-hosted, selfhosted]
+    timeout-minutes: 20
+    steps:
+      - name: Deploy
+        run: "$HOME/vaultmail/scripts/deploy.sh"

@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {createClient} from "@/lib/supabase/server";
+export async function GET(){const db=await createClient();const {data:{user}}=await db.auth.getUser();if(!user)return NextResponse.json({error:"Unauthorized"},{status:401});const {data,error}=await db.from("email_accounts").select("id,provider,email_address,status,last_synced_at,created_at").order("created_at",{ascending:false});if(error)return NextResponse.json({error:"Could not load accounts"},{status:500});return NextResponse.json({accounts:data||[]});}
