@@ -35,6 +35,7 @@
 - [Project layout](#project-layout)
 - [API surface](#api-surface)
 - [Testing](#testing)
+- [Known limits](#known-limits)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License and credit](#license-and-credit)
@@ -261,6 +262,18 @@ npm run build       # production build
 ```
 
 Every fixture in `tests/` is synthetic. Never commit real statements, alerts or account numbers.
+
+## Known limits
+
+Being upfront saves you time:
+
+- **A tracker, not a bank of record.** Reconcile against your statements. Unknown alert shapes are skipped rather than guessed, and transactions stay pending review until you confirm them.
+- **Gmail only for now.** Microsoft 365 / Outlook and IMAP sync are on the roadmap.
+- **Built around Indian bank and UPI formats.** Other countries and banks need a new parser pattern and a test (see CONTRIBUTING).
+- **Google verification.** Google may require sensitive-scope verification before you add users beyond your own test account.
+- **Read-only on purpose.** There is no code path that moves money.
+
+Found a gap? [Open an issue](https://github.com/Adnanali5454/vaultmail-finance/issues).
 
 ## Roadmap
 
