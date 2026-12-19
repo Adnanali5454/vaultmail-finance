@@ -21,8 +21,59 @@
 
 ---
 
+
+## See it in action
+
+<p align="center">
+  <img src="docs/assets/hero.png" alt="VaultMail hero" width="100%">
+</p>
+
+### Demo video
+
+<p align="center">
+  <a href="docs/assets/demo.mp4"><img src="docs/assets/demo.gif" alt="VaultMail demo: the overview, smart insights, banks, transactions, tags and reports" width="88%"></a>
+  <br><sub>Screen recording (24 s). Click for the full-quality MP4. Signs in and walks through the overview, smart insights, banks, transactions, tags and reports.</sub>
+</p>
+
+### Animated walkthrough
+
+<p align="center">
+  <a href="docs/assets/walkthrough.mp4"><img src="docs/assets/walkthrough.gif" alt="VaultMail animated walkthrough" width="88%"></a>
+  <br><sub>Feature walkthrough. Click for the MP4.</sub>
+</p>
+
+### Screenshots
+
+<table>
+<tr><td width="50%"><a href="docs/assets/01-overview.png"><img src="docs/assets/01-overview.png" alt="Overview"></a><br><b>Overview</b><br><sub>Money in, money out and where it went, straight from bank alert emails.</sub></td><td width="50%"><a href="docs/assets/02-smart.png"><img src="docs/assets/02-smart.png" alt="Smart insights"></a><br><b>Smart insights</b><br><sub>Forecasts, budgets and things worth a second look.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/03-banks.png"><img src="docs/assets/03-banks.png" alt="Banks"></a><br><b>Banks</b><br><sub>Which banks and UPI apps you use most, and what you spend on each.</sub></td><td width="50%"><a href="docs/assets/04-transactions.png"><img src="docs/assets/04-transactions.png" alt="Transactions"></a><br><b>Transactions</b><br><sub>Review and confirm; tag a merchant once and it is remembered.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/05-tags.png"><img src="docs/assets/05-tags.png" alt="Tags"></a><br><b>Tags</b><br><sub>How much goes to food, transport and everything else.</sub></td><td width="50%"><a href="docs/assets/06-reports.png"><img src="docs/assets/06-reports.png" alt="Reports and import"></a><br><b>Reports and import</b><br><sub>Export CSV or import a bank statement.</sub></td></tr>
+<tr><td width="50%"><a href="docs/assets/07-settings.png"><img src="docs/assets/07-settings.png" alt="Settings"></a><br><b>Settings</b><br><sub>Read-only inboxes, bank senders, statement passwords and Telegram alerts.</sub></td><td></td></tr>
+</table>
+
+### How it works
+
+VaultMail reads only bank and card alert emails from an allow-list of senders, parses each into a transaction, de-duplicates it, learns your tags, and then shows budgets, insights and alerts. Nothing is ever paid or moved.
+
+```mermaid
+flowchart LR
+  A[Mailbox<br/>read-only OAuth] -->|allowlisted senders only| B[Sync every 10 min]
+  B --> C{Alert or statement?}
+  C -->|alert| D[Parse transaction]
+  C -->|PDF| E[Unlock + parse statement]
+  D --> F[De-duplicate]
+  E --> F
+  F --> G[(Postgres via PostgREST<br/>pending_review)]
+  G --> H[Auto-tag from learned rules]
+  H --> I[Overview, budgets, Ask AI]
+  G --> J[Telegram alerts]
+```
+
+<sub>All media above was captured from a local run against seeded dummy data (fake names, `example.com` addresses). No mailbox is connected: the 425 transactions, budgets and recurring items were inserted as invented data (fictional merchants, one demo inbox shown as connected), so syncing and Ask AI were not exercised. The local Supabase-style stack ran in its own isolated Docker project.</sub>
+
 ## Table of contents
 
+- [See it in action](#see-it-in-action)
 - [Why VaultMail](#why-vaultmail)
 - [Features](#features)
 - [How it works](#how-it-works)
