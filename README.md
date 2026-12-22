@@ -183,6 +183,8 @@ flowchart TB
 
 ## Quick start (local)
 
+New to this? Follow the [step-by-step guide](docs/STEP_BY_STEP.md). It starts from an empty computer.
+
 **Prerequisites:** Node.js 22+, Docker, a Google Cloud OAuth client (Web application) with the Gmail API enabled.
 
 ```bash
@@ -198,7 +200,7 @@ docker compose -f deploy/docker-compose.yml up -d
 bash scripts/apply-schema.sh         # supabase/schema.sql + migrations
 
 # 3. Create the owner account and run the app
-node scripts/create-owner.mjs
+node scripts/create-owner.mjs --email you@example.com   # prints the password once
 npm run dev                          # http://localhost:3000
 ```
 
