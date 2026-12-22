@@ -234,7 +234,7 @@ In short:
 
 1. `scripts/setup-mac.sh` installs the Docker stack and dependencies (the scripts target macOS with launchd; on Linux, use systemd units with the same commands).
 2. `scripts/install-launchd.sh` registers the app, the sync tick, the nightly backup and the watchdog as background services.
-3. Register a self-hosted GitHub Actions runner with the label `selfhosted`; every push to `main` runs `scripts/deploy.sh`.
+3. In a **private** copy of this repository, register a self-hosted GitHub Actions runner with the label `selfhosted` and set the Actions variable `SELF_HOSTED_DEPLOY` to `true`; every push to `main` runs `scripts/deploy.sh`.
 4. `scripts/backup.sh` takes compressed nightly database dumps (30-day retention). Store them on an encrypted disk and test a restore before you rely on it.
 
 ## Security model

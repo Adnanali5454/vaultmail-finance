@@ -62,8 +62,9 @@ A self-hosted GitHub Actions runner on your Mac runs `scripts/deploy.sh` wheneve
 2. Install it as a service: `./svc.sh install && ./svc.sh start` (inside the runner folder).
 3. Make `node` and `docker` visible to it: add a line to the runner folder's `.env` file: `PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin` (and your nvm node path if you use nvm). Restart the service.
 4. If the repo isn't at `~/vaultmail`, add repo variable `APP_DIR` (Settings → Variables).
-5. Test: push any commit (or *Actions → Deploy to self-hosted runner → Run workflow*). `deploy.sh` pulls, type-checks, runs tests, **builds aside**, applies DB migrations, swaps, restarts, health-checks and **rolls back automatically** if unhealthy.
-Security note: self-hosted runners should only run for a **private** repo you control (it is). Never make the repo public while the runner is installed.
+5. Turn it on: **Settings → Secrets and variables → Actions → Variables → New repository variable**, name `SELF_HOSTED_DEPLOY`, value `true`.
+6. Test: push any commit (or *Actions → Deploy to self-hosted runner → Run workflow*). `deploy.sh` pulls, type-checks, runs tests, **builds aside**, applies DB migrations, swaps, restarts, health-checks and **rolls back automatically** if unhealthy.
+Security note: self-hosted runners should only run for a **private** repo you control, so work from a private copy of this repository. The deploy workflow skips itself in a public one. Never make your copy public while the runner is installed.
 
 ## 6. Bring your existing data over (optional, one time)
 1. Copy the **old** `TOKEN_ENCRYPTION_KEY` from Vercel (Project → Settings → Environment Variables) into `.env.local` **before** importing, so stored Gmail tokens/keys stay decryptable. (Otherwise just reconnect Gmail and re-enter keys.)
